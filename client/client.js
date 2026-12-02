@@ -65,6 +65,14 @@ window.__ModuleLoader__.load({
 			"quota.win.rolling": "5小时",
 			"quota.win.weekly": "周",
 			"quota.win.monthly": "月",
+			// 弹窗行标签 / 徽标 / 模型标识
+			"providerId": "提供商 ID",
+			"defaultEffort": "默认",
+			"decoratorFailed": "提供商徽章未能显示",
+			"external": "外部",
+			"usedModels": " · 用过 {n} 个",
+			"dur.hours": "{n}小时",
+			"dur.days": "{n}天",
 		};
 		const en = {
 			// 弹窗
@@ -116,14 +124,90 @@ window.__ModuleLoader__.load({
 			"quota.win.rolling": "5h",
 			"quota.win.weekly": "wk",
 			"quota.win.monthly": "mo",
+			// 弹窗行标签 / 徽标 / 模型标识
+			"providerId": "Provider ID",
+			"defaultEffort": "Default",
+			"decoratorFailed": "Provider badge unavailable",
+			"external": "external",
+			"usedModels": " · used {n}",
+			"dur.hours": "{n}h",
+			"dur.days": "{n}d",
 		};
-		/** 当前生效语言："system"（跟随 DSH）时读 DSH 当前语言；"en"/"zh" 为手动强制。 */
-		let resolveLang = () => "zh";
+		const ru = {
+			// 弹窗
+			"provider": "Провайдер",
+			"displayName": "Отображаемое имя",
+			"apiProtocol": "Протокол API",
+			"apiAddress": "Адрес API",
+			"apiKeyEnv": "Переменная с ключом",
+			"currentModel": "Текущая модель",
+			"modelId": "ID модели",
+			"modelDisplayName": "Отображаемое имя модели",
+			"modelDescription": "Описание модели",
+			"reasoningLevel": "Уровень рассуждений",
+			"currentReasoningLevel": "Текущий уровень рассуждений",
+			"contextWindow": "Контекстное окно",
+			"maxToken": "Макс. токенов",
+			"inputModes": "Входные модальности",
+			"compatInfo": "Совместимость",
+			"balance": "Квоты и баланс",
+			"balanceName": "Баланс",
+			"refresh": "Обновить",
+			"refreshing": "Обновление…",
+			"unknown": "Не указано",
+			"window": "Окно",
+			"noSupportProvider": "Для этого провайдера запросы остатков пока не поддерживаются",
+			"expiresOn": "Истекает",
+			"daysUnit": "д",
+			"leftDays": "осталось",
+			"queryFailed": "Ошибка запроса",
+			"netUnreachable": "Сеть недоступна",
+			"queryTimeout": "Тайм-аут запроса",
+			"httpRateLimited": "Слишком частые запросы (429)",
+			"httpServerError": "Ошибка сервера",
+			"httpStatus": "HTTP-статус",
+			"noApiKey": "Ключ API не настроен",
+			"subscriptionRequired": "Недостаточно прав подписки",
+			"unauthorized": "Неверный ключ",
+			"http404": "Неверный адрес API",
+			"missingUsage": "Нет данных о расходе",
+			"noData": "Нет данных",
+			"insufficient": "(недостаточно средств)",
+			"rateLimited": "Лимит исчерпан",
+			"noReset": "—",
+			// 设置页
+			"settings.toolkit": "Инструменты модели",
+			"settings.toolkitDesc": "Все настройки — на отдельной странице, откройте её кнопкой ниже.",
+			"settings.toolkitOpen": "Открыть инструменты модели ↗",
+			// Window labels
+			"quota.win.rolling": "5 ч",
+			"quota.win.weekly": "нед",
+			"quota.win.monthly": "мес",
+			// 弹窗行标签 / 徽标 / 模型标识
+			"providerId": "ID провайдера",
+			"defaultEffort": "По умолчанию",
+			"decoratorFailed": "Значок провайдера недоступен",
+			"external": "внешн.",
+			"usedModels": " · моделей: {n}",
+			"dur.hours": "{n} ч",
+			"dur.days": "{n} д",
+		};
+		/** 当前生效语言："system"（跟随 DSH）时读 DSH 当前语言；"en"/"zh"/"ru" 为手动强制。 */
+		let resolveLang = () => "en";
+		/** 当前语言的字典。 */
+		function dictOf(lang) {
+			return lang === "ru" ? ru : (lang === "zh" ? zh : en);
+		}
 		/** 按当前生效语言取词；key 缺失时原样返回（fail loud，不显示空白）。 */
 		function tx(key) {
-			const lang = resolveLang();
-			const dict = lang === "en" ? en : zh;
+			const dict = dictOf(resolveLang());
 			return dict[key] != null ? dict[key] : key;
+		}
+		/** 带占位符的取词：`{name}` 由 vars 替换（缺值保留占位符，便于发现漏传）。 */
+		function txf(key, vars) {
+			const s = tx(key);
+			if (!vars) return s;
+			return s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] == null ? m : String(vars[k])));
 		}
 
 		// ---- 插件设置（持久化于 host 侧 json 文件）----
@@ -138,7 +222,7 @@ window.__ModuleLoader__.load({
 			if (typeof s.autoRefreshMin === "number") QSettings.autoRefreshMin = s.autoRefreshMin;
 			if (typeof s.showMore === "boolean") QSettings.showMore = s.showMore;
 			if (s.fontSize === "large" || s.fontSize === "middle" || s.fontSize === "small") QSettings.fontSize = s.fontSize;
-			if (s.language === "system" || s.language === "en" || s.language === "zh") QSettings.language = s.language;
+			if (s.language === "system" || s.language === "en" || s.language === "zh" || s.language === "ru") QSettings.language = s.language;
 		}
 		/**
 		 * 读一次设置：除更新本地镜像外，还 resolve 出 host 返回的原始设置对象
@@ -224,8 +308,10 @@ window.__ModuleLoader__.load({
 		const durationLabel = (hours) => {
 			var h = Number(hours);
 			if (!(h > 0)) return null;
-			var en2 = resolveLang() === "en";
-			return h < 24 ? Math.round(h) + (en2 ? "h" : "小时") : Math.round(h / 24) + (en2 ? "d" : "天");
+			// 只用 tx（不做占位符替换的辅助函数），保持这段代码可被 tools/verify-format.mjs 原样抽取执行。
+			var key = h < 24 ? "dur.hours" : "dur.days";
+			var n = h < 24 ? Math.round(h) : Math.round(h / 24);
+			return tx(key).replace("{n}", String(n));
 		};
 		/** 窗口标签：常见档位走 i18n 周期名（5小时/周/月），否则按真实时长显示。 */
 		const windowLabel = (w) => {
@@ -365,7 +451,7 @@ window.__ModuleLoader__.load({
 			if (decoratorNoticeShown) return;
 			decoratorNoticeShown = true;
 			const el = document.createElement("div");
-			el.textContent = "provider 装饰失效";
+			el.textContent = tx("decoratorFailed");
 			Object.assign(el.style, {
 				position: "fixed", right: "16px", bottom: "16px", zIndex: 9999,
 				padding: "6px 10px", borderRadius: "8px", fontSize: 12,
@@ -393,7 +479,6 @@ window.__ModuleLoader__.load({
 			const SHOW_DELAY = 120;      // 悬停唤起延迟（数据已缓存时几乎无感）
 			const HIDE_DELAY = 100;      // 移出后的宽限，便于顺势挪进浮窗
 			const LEAVE_GRACE = 120;     // 旧版回退路径：从徽章移入按钮本体时的宽限
-			const UNKNOWN = "未提供"; // 兼容外部引用（实际显示走 tx("unknown")）
 			// 悬停会话代际：enter/leave/点击时自增；showTip 的每个 await 后校验，过期结果直接丢弃，
 			// 从而避免“悬停时没反应、移开后请求回来才忽然弹出”。
 			let showSeq = 0;
@@ -427,7 +512,7 @@ window.__ModuleLoader__.load({
 				l.textContent = label;
 				Object.assign(l.style, { color: "#8a93a5", flex: "none" });
 				const v = document.createElement("span");
-				v.textContent = value || UNKNOWN;
+				v.textContent = value || tx("unknown");
 				Object.assign(v.style, { color: "#e6e9f0", flex: "1 1 auto", minWidth: "0", whiteSpace: "pre-wrap", wordBreak: "break-word", textAlign: "right" });
 				r.appendChild(l);
 				r.appendChild(v);
@@ -699,7 +784,7 @@ window.__ModuleLoader__.load({
 				const efforts = (modelEntry && modelEntry.reasoning && modelEntry.reasoning.efforts) || [];
 				const currentEffortId = value.current.reasoningEffort || (modelEntry && modelEntry.reasoning && modelEntry.reasoning.defaultEffort);
 				const currentEffort = efforts.find((e) => e && e.id === currentEffortId);
-				const effortLabel = (currentEffort && currentEffort.name) || currentEffortId || "Default";
+				const effortLabel = (currentEffort && currentEffort.name) || currentEffortId || tx("defaultEffort");
 				const compatObj = (cfg && cfg.models && cfg.models.find && cfg.models.find((m) => m && m.id === model)?.compat);
 				const compatText = compatObj && typeof compatObj === "object" && Object.keys(compatObj).length > 0
 					? JSON.stringify(compatObj)
@@ -709,7 +794,7 @@ window.__ModuleLoader__.load({
 				t.innerHTML = "";
 				t.appendChild(heading(tx("provider")));
 				t.appendChild(row(tx("displayName"), (group && group.name) || provider));
-				t.appendChild(row("Provider ID", provider));
+				t.appendChild(row(tx("providerId"), provider));
 				t.appendChild(row(tx("apiProtocol"), cfg && cfg.api || null));
 				t.appendChild(row(tx("apiAddress"), cfg && cfg.baseURL || null));
 				t.appendChild(row(tx("apiKeyEnv"), cfg && cfg.apiKeyEnv || null));
@@ -1318,7 +1403,7 @@ window.__ModuleLoader__.load({
 			if (!base) return "";
 			const used = subagentUsedCount(row);
 			if (!mlSettings.changedModelBadge || used <= 1) return base;
-			return base + " · 用过 " + used + " 个";
+			return base + txf("usedModels", { n: used });
 		}
 
 		/** 类名后缀判断（CSS Module 的哈希前缀不可靠，后缀稳定）。 */
@@ -1527,7 +1612,7 @@ window.__ModuleLoader__.load({
 				mark.style.cssText = "color:var(--dsw-alias-label-caption,var(--dsw-alias-label-tertiary));opacity:.7";
 				node.appendChild(mark);
 			}
-			if (mark.textContent !== "外部") mark.textContent = "外部";
+			if (mark.textContent !== tx("external")) mark.textContent = tx("external");
 		}
 
 		/** 容器可用宽度（量不到就当未知，未知时不隐藏）。 */
@@ -2011,21 +2096,26 @@ window.__ModuleLoader__.load({
 			// "cannot get property locale without inject"，且不会有任何注册效果。
 			try {
 				ctx.inject(["locale"], (loc) => {
-					if (loc.locale && typeof loc.locale.register === "function") {
-						loc.effect(() => loc.locale.register(LOCALE_NS, { zh, en }), "provider-info: locales");
-					}
+					if (!loc.locale || typeof loc.locale.register !== "function") return;
+					// DSH 自带 zh/en 与 ja/es/fr/de/ru/pt 语言目录（见 dsh-client-locale），
+					// 这里只需给本插件自己的命名空间补齐三种语言的字典；缺语言时回退 en。
+					try {
+						loc.effect(() => loc.locale.register(LOCALE_NS, { zh, en, ru }), "provider-info: locales");
+					} catch (e) { console.warn("[provider-badge] 注册字典失败", e); }
 				});
 			} catch (e) { console.warn("[provider-badge] 注册字典失败", e); }
 			// resolveLang：手动 language 优先；system 时跟随 DSH 当前界面语言
 			resolveLang = () => {
 				const pref = QSettings.language;
-				if (pref === "en" || pref === "zh") return pref;
+				if (pref === "en" || pref === "zh" || pref === "ru") return pref;
 				try {
-					// 可选读取：locale 未就绪时为 undefined，回退 "zh"。
+					// 可选读取：locale 未就绪时为 undefined，回退 "en"（国际默认，不再回退中文）。
 					const locale = ctx.get("locale");
-					const active = locale && locale.getLocale ? locale.getLocale().active : null;
-					return (active === "zh" || active === "en") ? active : "zh";
-				} catch (e) { return "zh"; }
+					const active = locale && locale.getLocale ? String(locale.getLocale().active || "") : "";
+					if (active === "zh" || active.indexOf("zh-") === 0) return "zh";
+					if (active === "ru" || active.indexOf("ru-") === 0) return "ru";
+					return "en";
+				} catch (e) { return "en"; }
 			};
 			ctx.inject(["sessions", "connection", "slots"], (scoped) => {
 				quotaShared.rpc = scoped.connection && scoped.connection.rpc || null;

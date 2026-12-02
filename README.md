@@ -83,7 +83,7 @@ Original six settings (persisted in the plugin's own JSON file):
 | Refresh interval, minutes (定时刷新间隔) | 5 (min 1) | Interval for the above; disabled/greyed out while scheduled refresh is off. |
 | Show more details (显示更多信息) | on | Also show amounts (used/total) on window rows, reset countdowns in the popover, and days-left next to the expiry date. |
 | Font size (字体大小) | Medium | Scales the popover only (small / medium / large). |
-| Language (界面语言) | Follow system (dsh) | Language of the popover and this settings section. Forcing a language here does not change DSH's own language. |
+| Language (界面语言) | Follow system (dsh) | Language of the popover and this settings section: follow DSH, 中文, English or Русский. Forcing a language here does not change DSH's own language. |
 
 ## Feature switches
 

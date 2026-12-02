@@ -25,6 +25,8 @@ const dict = {
 	'quota.win.rolling': '5小时',
 	'quota.win.weekly': '周',
 	'quota.win.monthly': '月',
+	'dur.hours': '{n}小时',
+	'dur.days': '{n}天',
 	balance: '余量',
 	balanceName: '余额',
 	window: '窗口',
