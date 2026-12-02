@@ -11,6 +11,7 @@
 	var STRINGS = {
 		zh: {
 			'app.title': '模型工具箱',
+			'skip': '跳到主内容',
 			'state.loading': '正在加载线路与模型…',
 			'nav.quota': '线路余量',
 			'nav.capability': '模型能力',
@@ -22,6 +23,7 @@
 			'lang.label': '界面语言',
 			'lang.zh': '中文',
 			'lang.en': 'EN',
+			'lang.ru': 'RU',
 			'theme.label': '主题',
 			'theme.light': '浅',
 			'theme.dark': '深',
@@ -215,12 +217,14 @@
 			'pref.lang.system': '跟随系统',
 			'pref.lang.zh': '中文',
 			'pref.lang.en': 'English',
+			'pref.lang.ru': 'Русский',
 			'meta.generatedAt': '生成于',
 			'meta.revision': '修订',
 			'common.na': '—'
 		},
 		en: {
 			'app.title': 'Model Toolkit',
+			'skip': 'Skip to content',
 			'state.loading': 'Loading providers and models…',
 			'nav.quota': 'Quota',
 			'nav.capability': 'Capabilities',
@@ -232,6 +236,7 @@
 			'lang.label': 'Page language',
 			'lang.zh': '中文',
 			'lang.en': 'EN',
+			'lang.ru': 'RU',
 			'theme.label': 'Theme',
 			'theme.light': 'Light',
 			'theme.dark': 'Dark',
@@ -414,10 +419,214 @@
 			'pref.lang.system': 'Follow system',
 			'pref.lang.zh': '中文',
 			'pref.lang.en': 'English',
+			'pref.lang.ru': 'Русский',
 			'meta.generatedAt': 'generated at',
 			'meta.revision': 'revision',
 			'common.na': '—'
+		},
+		ru: {
+			'app.title': 'Инструменты модели',
+			'skip': 'Перейти к содержимому',
+			'state.loading': 'Загрузка провайдеров и моделей…',
+			'nav.quota': 'Квоты провайдеров',
+			'nav.capability': 'Возможности моделей',
+			'nav.prefs': 'Настройки плагина',
+			'nav.label': 'Разделы страницы',
+			'nav.tip': 'Одна страница · клик — переход',
+			'search.label': 'Поиск провайдера или модели',
+			'search.placeholder': 'Поиск провайдера или модели…',
+			'lang.label': 'Язык интерфейса',
+			'lang.zh': '中文',
+			'lang.en': 'EN',
+			'lang.ru': 'RU',
+			'theme.label': 'Тема',
+			'theme.light': 'Светлая',
+			'theme.dark': 'Тёмная',
+			'theme.system': 'Системная',
+			'toolbar.line': 'Фильтр провайдеров',
+			'line.all': 'Все провайдеры',
+			'list.onlyConfigured': 'Только настроенные',
+			'list.onlyConfigured.title': 'Настроенные = задан ввод изображений, уровень рассуждений или роль system',
+			'toolbar.batch': 'Массово',
+			'toolbar.selected': 'Выбрано строк: {n}',
+			'toolbar.pick': 'Сначала выберите строки',
+			'batch.image': 'Включить изображения',
+			'batch.image.tip': 'Включить ввод изображений у всех выбранных строк',
+			'batch.reasoning': 'Заполнить уровни',
+			'batch.reasoning.tip': 'Добавить уровень по умолчанию (off) только выбранным строкам без уровней',
+			'batch.clear': 'Очистить возможности',
+			'batch.clear.tip': 'Очистить ввод изображений и уровни рассуждений у выбранных строк (роль system уровня провайдера не меняется)',
+			'batch.done': 'Обновлено строк: {n}',
+			'batch.doneSkipped': 'Обновлено строк: {n}, пропущено {m} (скрыты фильтром)',
+			'batch.hiddenOnly': 'Все выбранные строки скрыты фильтром — сначала измените фильтр',
+			'batch.hint': 'Выберите строки для массовых действий',
+			/* Отмена изменений */
+			'undo': 'Отменить изменения',
+			'undo.tip': 'Вернуть черновик к последнему загруженному или сохранённому состоянию (все несохранённые изменения пропадут)',
+			'undo.none': 'Несохранённых изменений нет',
+			'undo.done': 'Несохранённые изменения отменены',
+			'save': 'Сохранить',
+			'save.withCount': 'Сохранить ({n})',
+			'save.saving': 'Сохранение…',
+			'save.saved': 'Сохранено',
+			'save.mockSaved': 'Сохранено (демо-данные, на сервер не записано)',
+			'save.failed': 'Не удалось сохранить',
+			'save.conflict': 'Настройки изменены в другом месте — обновите страницу и повторите',
+			'save.reload': 'Перезагрузить',
+			'save.hint': 'Сохранить несохранённые изменения (отправляется только дельта)',
+			'save.none': 'Несохранённых изменений нет',
+			'notice.dismiss': 'Закрыть',
+			'status.line': 'Текущий провайдер',
+			'status.tightest': 'Самый тесный остаток',
+			'status.hint': 'Остатки не запрошены',
+			'status.view': 'Посмотреть остатки',
+			'status.noData': 'У этого провайдера нет данных об остатках',
+			'status.used': 'Использовано {p}%',
+			'status.balance': 'Баланс {v}',
+			'status.resetIn': 'Сброс через',
+			'status.resetAt': 'Сброс',
+			'status.failed': 'Не удалось запросить остатки',
+			'banner.mockTitle': 'Режим демо-данных',
+			'banner.mockBody': 'В адресе ?mock=1: страница не обращается к серверу, сохранение имитируется и настройки не записываются.',
+			'banner.warnTitle': 'Часть данных получить не удалось — показаны пустые значения',
+			'err.loadTitle': 'Ошибка загрузки',
+			'err.hint': 'Относительный путь ./api/state не вернул пригодных данных.',
+			'err.mockHint': 'Можно открыть ?mock=1, чтобы посмотреть демо-данные.',
+			'err.retry': 'Повторить',
+			'err.quotaTitle': 'Не удалось запросить остатки',
+			'err.quotaHint': 'Запрос не прошёл или истёк тайм-аут — можно повторить.',
+			'cap.subtitle': 'Одна плоская таблица с колонкой провайдера. Ввод изображений и уровень рассуждений сохраняются по модели; роль system — настройка уровня провайдера (меняете одну строку — меняются все строки этого провайдера). Выберите строки для массовых действий.',
+			'cap.count': 'Провайдеров: {p} · моделей: {m}',
+			'cap.rows': 'Строк: {n}',
+			'cap.empty': 'Нет подходящих строк',
+			'cap.col.sel': 'Выбор',
+			'cap.col.line': 'Провайдер',
+			'cap.col.id': 'ID модели',
+			'cap.col.name': 'Название',
+			'cap.col.image': 'Ввод изображений',
+			'cap.col.reasoning': 'Уровень рассуждений',
+			'cap.col.role': 'Роль system',
+			'cap.selectAll': 'Выбрать все строки текущего фильтра',
+			'cap.image.tip': 'Поддержка ввода изображений у модели (наличие image в input)',
+			'cap.chip.tip': 'Нажмите, чтобы переключить уровень (при сохранении reasoningEfforts перестраивается)',
+			'cap.wire.ph': 'По умолчанию',
+			'cap.chip.more': '+ Ещё',
+			'cap.chip.less': 'Свернуть',
+			'cap.inherit': 'Наследовать из…',
+			'cap.inherit.tip': 'Скопировать ввод изображений и уровни рассуждений (включая wire) из записи каталога; compat не копируется',
+			'inherit.title': 'Наследовать из…',
+			'inherit.subtitle': 'Выберите запись каталога: её ввод изображений и уровни рассуждений (с wire-значениями) будут скопированы в эту строку. compat не копируется.',
+			'inherit.target': 'Целевая строка',
+			'inherit.search': 'Поиск по каталогу',
+			'inherit.search.placeholder': 'Поиск по ID модели / названию / провайдеру…',
+			'inherit.loading': 'Чтение каталога…',
+			'inherit.empty': 'Нет подходящих записей каталога',
+			'inherit.error': 'Не удалось прочитать каталог',
+			'inherit.retry': 'Повторить',
+			'inherit.close': 'Закрыть',
+			'inherit.done': 'Унаследовано (без compat)',
+			'inherit.item.image': 'Изображения',
+			'inherit.item.none': 'Без уровней',
+			'cap.wire.tip': 'Значение wire этого уровня записывается в reasoningEfforts при сохранении; пусто = по умолчанию (имя уровня)',
+			'cap.wire.label': 'Значение wire для {lv}',
+			'cap.wire.placeholder': 'По умолчанию',
+			'cap.compat.tip': 'Флаг compat.thinkingFormat (только чтение; наследование не перезаписывает compat)',
+			'cap.reasoning.none': 'Не задан',
+			'cap.role.tip': 'Настройка уровня провайдера (compat.supportsDeveloperRole): изменение применяется ко всему провайдеру',
+			'cap.role.unsupported': 'Протокол провайдера не поддерживает этот переключатель — сохранение будет отклонено проверкой настроек',
+			'value.on': 'Вкл',
+			'value.off': 'Выкл',
+			'value.none': 'Не задано',
+			'role.auto': 'Авто',
+			'role.system': 'Принудительно system',
+			'role.developer': 'Принудительно developer',
+			'role.raw': '{v} (неизвестное значение)',
+			'quota.subtitle': 'Запрос выполняется при загрузке страницы (через кэш сервера); «Обновить всё» обходит кэш и обращается к провайдерам заново (может занять несколько секунд)',
+			'quota.loading': 'Запрос остатков… (обращение к провайдеру, может занять несколько секунд)',
+			'quota.empty': 'Нет провайдеров для запроса.',
+			'quota.refreshAll': 'Обновить всё',
+			'quota.refreshing': 'Обновление…',
+			'quota.refresh.tip': 'Обойти кэш и запросить остатки у всех провайдеров',
+			'quota.row.refresh': 'Обновить',
+			'quota.row.refreshing': 'Обновление…',
+			'quota.row.tip': 'Обновить только этого провайдера (?provider=<id>&force=1, в обход кэша)',
+			'quota.more.show': 'Показать все ({n})',
+			'quota.more.hide': 'Свернуть',
+			'quota.more.tip': 'Нераспознанные и неподдерживаемые провайдеры скрыты; разверните, чтобы увидеть',
+			'quota.col.winPrefix': 'Окно',
+			'quota.win.days': '{d} дн.',
+			'quota.balance.low': '(недостаточно средств)',
+			'quota.balance.multi': 'Несколько валют — по алфавиту',
+			'quota.col.provider': 'Провайдер',
+			'quota.col.type': 'Тип',
+			'quota.col.balance': 'Баланс',
+			'quota.col.usage': 'Использовано · всего',
+			'quota.col.window': 'Окно',
+			'quota.col.reset': 'Сброс',
+			'quota.type.plan': 'Окно тарифа',
+			'quota.type.balance': 'Баланс аккаунта',
+			'quota.type.unsupported': 'Не поддерживается',
+			'quota.type.unknown': 'Неизвестно',
+			'quota.win.rolling': '5 ч',
+			'quota.win.weekly': 'нед',
+			'quota.win.monthly': 'мес',
+			'quota.win.hours': '{h} ч',
+			'quota.reset.none': 'Без сброса',
+			'quota.reset.now': 'Сброс скоро',
+			'quota.reset.after': 'через {v}',
+			'quota.reset.at': '{v}',
+			'quota.period': 'Истекает',
+			'quota.periodDays': 'Осталось {d} дн.',
+			'quota.rateLimited': 'Лимит исчерпан',
+			'quota.unavailable': 'Недоступно',
+			'quota.noData': 'Нет данных',
+			'quota.err.unsupported': 'У этого провайдера нет публичного API для запроса остатков',
+			'quota.err.noKey': 'Не задана переменная с ключом — запрос невозможен',
+			'dur.day': '{d} дн.',
+			'dur.hour': '{h} ч',
+			'dur.min': '{m} мин',
+			'pref.hint': 'Меняйте значения справа; после изменений нажмите «Сохранить» в правом верхнем углу.',
+			'pref.group.features': 'Функции',
+			'pref.group.ui': 'Интерфейс и обновление',
+			'pref.group.model': 'Метки моделей',
+			'pref.badgeAndQuota': 'Значок провайдера и остатки',
+			'pref.badgeAndQuota.desc': 'Показывать значок провайдера и остатки во всплывающей панели.',
+			'pref.badgeAndQuota.apply': 'Изменение вступит в силу после перезагрузки страницы DSH',
+			'pref.autoRefreshMin.off': 'Сначала включите «Обновление по таймеру», чтобы менять интервал',
+			'pref.hoverRefresh': 'Автообновление при наведении',
+			'pref.hoverRefresh.desc': 'Обновлять остатки при наведении на значок.',
+			'pref.autoRefreshOn': 'Обновление по таймеру',
+			'pref.autoRefreshOn.desc': 'Автоматически обновлять остатки через заданный интервал.',
+			'pref.autoRefreshMin': 'Интервал обновления',
+			'pref.autoRefreshMin.desc': 'Допустимый диапазон: 1–1440.',
+			'pref.showMore': 'Показывать больше',
+			'pref.showMore.desc': 'Дополнительные детали в остатках (оставшиеся дни, разбивка сумм).',
+			'pref.fontSize': 'Размер шрифта',
+			'pref.fontSize.desc': 'Размер шрифта интерфейса плагина.',
+			'pref.language': 'Язык интерфейса',
+			'pref.language.desc': 'Язык интерфейса плагина, независим от переключателя языка в правом верхнем углу страницы.',
+			'pref.subagentModelLabel': 'Метка модели субагента',
+			'pref.subagentModelLabel.desc': 'Показывать провайдера и модель после записи субагента (при внешнем запуске локальной сессии нет — метка не показывается).',
+			'pref.changedModelBadge': 'Значок смены модели',
+			'pref.changedModelBadge.desc': 'Если субагент использовал больше одной модели, дописать «моделей: N».',
+			'pref.messageQuestionModelLabel': 'Модель в вопросе пользователя',
+			'pref.messageQuestionModelLabel.desc': 'Показывать в строке сообщения пользователя модель, использованную для этого вопроса.',
+			'pref.messageAnswerModelLabel': 'Модель в ответе',
+			'pref.messageAnswerModelLabel.desc': 'Показывать в конце ответа ассистента модель, реально использованную в этом ходе.',
+			'pref.modelLabel.off.subagent': 'Сначала включите «Метка модели субагента», чтобы менять этот пункт',
+			'pref.minUnit': 'мин',
+			'pref.fontSize.small': 'Малый',
+			'pref.fontSize.middle': 'Средний',
+			'pref.fontSize.large': 'Крупный',
+			'pref.lang.system': 'Как в DSH',
+			'pref.lang.zh': '中文',
+			'pref.lang.en': 'English',
+			'pref.lang.ru': 'Русский',
+			'meta.generatedAt': 'Создано',
+			'meta.revision': 'Ревизия',
+			'common.na': '—'
 		}
+
 	}
 
 	/* ================= 示例数据（?mock=1 / #mock） =================
@@ -546,7 +755,7 @@
 			{
 				/* W7：未识别（supported=false && recognized=false）→ 默认隐藏，点「展开全部」才出现 */
 				provider: 'zhipu', displayName: '智谱 GLM (Zhipu)', supported: false, recognized: false, family: null,
-				error: '该线路没有公开的余量查询接口', balance: null, windows: [], period: null
+				error: 'quota-endpoint-unsupported', balance: null, windows: [], period: null
 			},
 			{
 				provider: 'mimo', displayName: '小米 MiMo', supported: false, recognized: false, family: null,
@@ -596,6 +805,10 @@
 
 	/* ================= 常量 / 状态 ================= */
 	var LS_LANG = 'dsh-model-toolkit.page.lang'
+	/* 页面支持的语言：id / <html lang> / 日期格式化用的 BCP 47 区域 */
+	var LANG_IDS = ['zh', 'en', 'ru']
+	var LANG_HTML = { zh: 'zh-CN', en: 'en', ru: 'ru' }
+	var LANG_LOCALE = { zh: 'zh-CN', en: 'en-US', ru: 'ru-RU' }
 	var LS_THEME = 'dsh-model-toolkit.page.theme'
 
 	/* 思考等级全集（冻结顺序）：off / minimal / low / medium / high / max / xhigh。
@@ -671,6 +884,12 @@
 		return dir + String(rel).replace(/^\.\//, '')
 	}
 
+	/* 接口人话由宿主机按语言生成：把页面当前语言作为 ?lang= 带过去。 */
+	function withLang(url) {
+		var sep = url.indexOf('?') >= 0 ? '&' : '?'
+		return url + sep + 'lang=' + encodeURIComponent(state.lang || 'en')
+	}
+
 	/* 单页滚动：没有「当前标签页」，只有「当前滚动到的区块」（state.active，用于锚点高亮）。
 	 * 区块顺序 = 施工单的 1/2/3：模型能力（主表）→ 线路余量 → 插件偏好。 */
 	var SECTIONS = [
@@ -739,8 +958,10 @@
 	}
 
 	function t(key, vars) {
-		var table = STRINGS[state.lang] || STRINGS.zh
+		/* 回退顺序：当前语言 → en → zh（ru 缺词时不会掉回中文） */
+		var table = STRINGS[state.lang] || STRINGS.en
 		var s = table[key]
+		if (s == null) s = STRINGS.en[key]
 		if (s == null) s = STRINGS.zh[key]
 		if (s == null) return key
 		if (vars) {
@@ -823,7 +1044,7 @@
 		var ms = Date.parse(iso)
 		if (ms !== ms) return String(iso || '')
 		try {
-			return new Date(ms).toLocaleString(state.lang === 'en' ? 'en-US' : 'zh-CN', {
+			return new Date(ms).toLocaleString(LANG_LOCALE[state.lang] || 'en-US', {
 				year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
 			})
 		} catch (e) {
@@ -1301,7 +1522,7 @@
 
 	function renderTopbar() {
 		var langSeg = h('div', { class: 'seg', role: 'group', 'aria-label': t('lang.label') },
-			['zh', 'en'].map(function (lg) {
+			['zh', 'en', 'ru'].map(function (lg) {
 				return h('button', {
 					type: 'button',
 					class: 'seg-btn',
@@ -2103,7 +2324,7 @@
 			{ key: 'autoRefreshMin', group: 'ui', kind: 'number' },
 			{ key: 'showMore', group: 'ui', kind: 'bool' },
 			{ key: 'fontSize', group: 'ui', kind: 'select', options: ['small', 'middle', 'large'], labelKey: 'pref.fontSize.' },
-			{ key: 'language', group: 'ui', kind: 'select', options: ['system', 'zh', 'en'], labelKey: 'pref.lang.' },
+			{ key: 'language', group: 'ui', kind: 'select', options: ['system', 'zh', 'en', 'ru'], labelKey: 'pref.lang.' },
 			/* 模型标识：子代理行尾 / 变化徽标 / 用户问题行 / 助手回复轮尾（徽标受子代理开关联动置灰） */
 			{ key: 'subagentModelLabel', group: 'model', kind: 'bool' },
 			{ key: 'changedModelBadge', group: 'model', kind: 'bool' },
@@ -2604,7 +2825,7 @@
 				}, 250)
 			})
 		}
-		return fetch(apiPath('./api/save'), {
+		return fetch(withLang(apiPath('./api/save')), {
 			method: 'POST',
 			credentials: 'same-origin',
 			headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -2834,7 +3055,7 @@
 
 	/* ================= 交互：语言 / 主题 ================= */
 	function setLang(lg) {
-		state.lang = lg === 'en' ? 'en' : 'zh'
+		state.lang = LANG_IDS.indexOf(lg) >= 0 ? lg : 'en'
 		writeLS(LS_LANG, state.lang)
 		applyLang()
 		render()
@@ -2849,7 +3070,10 @@
 	}
 
 	function applyLang() {
-		document.documentElement.setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-CN')
+		document.documentElement.setAttribute('lang', LANG_HTML[state.lang] || 'en')
+		document.title = state.lang === 'en' ? 'Model Toolkit' : t('app.title') + ' · Model Toolkit'
+		var skip = byId('skip-link')
+		if (skip) skip.textContent = t('skip')
 	}
 
 	function applyTheme() {
@@ -2889,7 +3113,7 @@
 		state.stateStatus = 'loading'
 		state.stateError = ''
 		render()
-		fetch(apiPath('./api/state'), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+		fetch(withLang(apiPath('./api/state')), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
 			.then(function (res) {
 				if (!res.ok) throw new Error('HTTP ' + res.status)
 				return res.json()
@@ -3016,9 +3240,11 @@
 	/* ================= 启动 ================= */
 	function detectLang() {
 		var saved = readLS(LS_LANG)
-		if (saved === 'zh' || saved === 'en') return saved
-		var nav = (navigator.language || navigator.userLanguage || 'zh')
-		return String(nav).toLowerCase().indexOf('zh') === 0 ? 'zh' : (String(nav).toLowerCase().indexOf('en') === 0 ? 'en' : 'zh')
+		if (LANG_IDS.indexOf(saved) >= 0) return saved
+		var nav = String(navigator.language || navigator.userLanguage || 'en').toLowerCase()
+		if (nav.indexOf('zh') === 0) return 'zh'
+		if (nav.indexOf('ru') === 0) return 'ru'
+		return 'en'
 	}
 
 	function detectTheme() {
